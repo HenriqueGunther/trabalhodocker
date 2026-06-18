@@ -1,0 +1,30 @@
+services:
+
+  app:
+    build: .
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      # O nome redis é resolvido automaticamente pela rede interna Docker
+      - REDIS_HOST=redis
+
+    depends_on:
+      - redis
+
+
+  redis:
+
+    # Redis é usado como serviço de cache em memória
+    image: redis:7-alpine
+
+    volumes:
+      # Volume nomeado mantém os dados mesmo se o container for removido
+      - redis_data:/data
+
+
+volumes:
+
+  # Criação do volume persistente do Redis
+  redis_data:
